@@ -1,10 +1,10 @@
 === Gravity Forms Zero Spam ===
 Contributors: gravityview
 Tags: gravity forms, spam, captcha, honeypot, anti-spam
-Requires at least: 4.7
-Tested up to: 7.0.4
-Stable tag: 1.10.2
-Requires PHP: 7.4
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 1.10.3
+Requires PHP: 7.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.gravitykit.com?utm_source=plugin&utm_campaign=zero-spam&utm_content=donate
@@ -129,6 +129,20 @@ First, deactivate and reactivate the plugin. If that does not fix it, see [Troub
 No, it only protects Gravity Forms submissions. For comments and registrations we recommend Ben Marshall's [WordPress Zero Spam plugin](https://wordpress.org/plugins/zero-spam/).
 
 == Changelog ==
+
+= 1.10.3 on December 17, 2026 =
+
+This release fixes email rejection rules for Repeater fields, hidden fields and wildcards, and includes a security fix.
+
+**Note: Gravity Forms Zero Spam now requires WordPress 6.5 or newer.**
+
+#### 🔒 Security
+* Improved security of the entry notes added by email rejection rules.
+
+#### 🐛 Fixed
+* Email rejection rules set to "Flag as Spam" or "Log Only" did not check Email fields inside a Repeater, so an address they matched in a Repeater row was not marked as spam or noted on the entry.
+* Email rejection rules set to "Flag as Spam" or "Log Only" checked Email fields hidden by conditional logic, so an entry could be marked as spam for an address that was not saved with it.
+* Lines such as `*@example.com` added with "Import Rules" were saved as Email or Domain rules instead of Wildcard rules, and Wildcard rules starting with "@" did not match any address; to repair rules saved before, click "Edit" and save them with the type "Wildcard".
 
 = 1.10.2 on August 13, 2026 =
 
